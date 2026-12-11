@@ -44,6 +44,9 @@ public class PlayerController : MonoBehaviour
         // 오른쪽 가속
         if (Input.GetKey(KeyCode.D))
         {
+            // 플레이어 방향 전환
+            this.spriteRenderer.flipX = false;
+            
             if (this.rigid2D.linearVelocityX < 0)
             {
                 this.rigid2D.linearVelocityX *= stopSpeed;
@@ -59,6 +62,9 @@ public class PlayerController : MonoBehaviour
         // 왼쪽 가속
         if (Input.GetKey(KeyCode.A))
         {
+            //플레이어 방향 전환
+            this.spriteRenderer.flipX = true;
+            
             if (this.rigid2D.linearVelocityX > 0)
             {
                 this.rigid2D.linearVelocityX *= stopSpeed;
