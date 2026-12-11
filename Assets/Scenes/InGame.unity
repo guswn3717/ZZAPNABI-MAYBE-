@@ -1396,6 +1396,8 @@ MonoBehaviour:
   runForce: 10
   maxRunSpeed: 15
   stopSpeed: 0.85
+  climbSpeed: 5
+  ceilingMoveSpeed: 6
   walkSprites:
   - {fileID: 292310981503173399, guid: 7f216f84ea01345b78aabb3a14070209, type: 3}
   - {fileID: -7477192630708466740, guid: 18fe4fc3a508341bb965eab87847c895, type: 3}
