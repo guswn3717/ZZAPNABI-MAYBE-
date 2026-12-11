@@ -34,12 +34,14 @@ public class PlayerController : MonoBehaviour
     float time = 0;
     int idx = 0;
     SpriteRenderer spriteRenderer;
+    ChainArm chainArm;
     
     void Start()
     {
         Application.targetFrameRate = 60;
         this.rigid2D = GetComponent<Rigidbody2D>();
         this.spriteRenderer = GetComponent<SpriteRenderer>();
+        this.chainArm = GetComponent<ChainArm>();
         
         this.defaultGravity = this.rigid2D.gravityScale; //중력값 저장
         
@@ -59,7 +61,7 @@ public class PlayerController : MonoBehaviour
             wallJumpLockTimer -= Time.deltaTime;
         }
 
-        if (!isGrounded && wallJumpLockTimer <= 0f)
+        if (!isGrounded && wallJumpLockTimer <= 0f && !chainArm.isGrappling)
         {
             //천장에 닿아있을 때 W를 누르면 천장 홀드 고정
             if (isTouchingCeiling && Input.GetKey(KeyCode.W))
@@ -164,7 +166,7 @@ public class PlayerController : MonoBehaviour
             isGrounded = false;
         }
         
-        if(wallJumpLockTimer <= 0f)
+        if(wallJumpLockTimer <= 0f && !chainArm.isGrappling)
         {
             // 오른쪽 가속
             if (Input.GetKey(KeyCode.D))

@@ -9,13 +9,10 @@ public class GoalFlag : MonoBehaviour
     //깃발이 생성될 위치
     private Vector2[] spawnPositions = new Vector2[]
     {
-        new Vector2(6f,-3.2f),
-        new Vector2(3f,-2.2f),
-        new Vector2(0f,-1.2f),
-        new Vector2(-3f,-0.2f),
-        new Vector2(-6f,0.8f),
-        new Vector2(0f,2.8f),
-        new Vector2(3f,3.8f)
+        new Vector2(22f,22f),
+        new Vector2(-22f,22f),
+        new Vector2(22f,-22f),
+        new Vector2(-22f,-22f)
     };
     
     int currentIndex = -1;

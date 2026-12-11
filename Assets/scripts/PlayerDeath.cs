@@ -23,4 +23,12 @@ public class PlayerDeath : MonoBehaviour
             SceneManager.LoadScene("GameOver");
         }
     }
+    
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Finish")) //플레이어 태그가 달린것
+        {
+            SceneManager.LoadScene("GameOver");
+        }
+    }
 }
