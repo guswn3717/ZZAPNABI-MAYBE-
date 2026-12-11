@@ -11,6 +11,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float maxRunSpeed;
     [SerializeField] float stopSpeed;
     
+    bool isGrounded = false;
+    
     [Header("스프라이트 애니메이션")]
     public Sprite[] walkSprites;
     public Sprite jumpSprites;
@@ -36,9 +38,10 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         //점프 가속
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             this.rigid2D.AddForce(Vector2.up * jumpForce);
+            isGrounded = false;            
         }
         
         // 오른쪽 가속
@@ -105,4 +108,16 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+    
+    //콜라이더 충돌 감지 후 점프
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        isGrounded = true;
+    }
+
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        isGrounded = false;
+    }
+
 }
