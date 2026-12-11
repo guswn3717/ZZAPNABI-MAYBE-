@@ -4,12 +4,16 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     Rigidbody2D rigid2D;
+    
+    [Header("이동 & 점프 수치")]
     [SerializeField] float jumpForce;
     [SerializeField] float runForce;
     [SerializeField] float maxRunSpeed;
     
+    [Header("스프라이트 애니메이션")]
     public Sprite[] walkSprites;
     public Sprite jumpSprites;
+    
     float time = 0;
     int idx = 0;
     SpriteRenderer spriteRenderer;
@@ -19,6 +23,13 @@ public class PlayerController : MonoBehaviour
         Application.targetFrameRate = 60;
         this.rigid2D = GetComponent<Rigidbody2D>();
         this.spriteRenderer = GetComponent<SpriteRenderer>();
+        
+        // 마찰력 없애기(인터넷 찾아봄)
+        PhysicsMaterial2D noFriction = new PhysicsMaterial2D("NoFriction"); //물리엔진 변수 무마찰을 선언하고 새로 무마찰이라는 이름의 물리 객체를 만들어라
+        noFriction.friction = 0f; //무마찰 객체의 마찰은 0으로 지정
+        noFriction.bounciness = 0f; //무마찰 객체의 튀어오름도 0으로 지정
+        
+        GetComponent<Collider2D>().sharedMaterial = noFriction; //해당 오브젝트에 붙은 2D콜라이더의 형식은 아까 만든 무마찰로 해라
     }
 
     void Update()
@@ -45,6 +56,12 @@ public class PlayerController : MonoBehaviour
         if (this.rigid2D.linearVelocityY != 0)
         {
             this.spriteRenderer.sprite = this.jumpSprites;
+        }
+        else if (Mathf.Abs(this.rigid2D.linearVelocity.x) < 0.1f && !Input.GetKey(KeyCode.A) && !Input.GetKey(KeyCode.D))
+        {
+            this.time = 0;
+            this.idx = 0;
+            this.spriteRenderer.sprite = this.walkSprites[0];
         }
         else
         {
