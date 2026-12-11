@@ -3,8 +3,8 @@ using TMPro;
 
 public class GoalFlag : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI scoreText; //추후 넣을 예정
-    int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    public static int score = 0;
 
     //깃발이 생성될 위치
     private Vector2[] spawnPositions = new Vector2[]
@@ -23,6 +23,13 @@ public class GoalFlag : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //스코어 초기화
+        score = 0;
+        if (scoreText != null)
+        {
+            scoreText.text = "Score : " + score;
+        }
+        
         //시작시 랜덤 위치 깃발 생성
         MoveRandomPosition();
     }
