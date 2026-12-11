@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float stopSpeed;
     
     bool isGrounded = false;
+    bool isTouchingWall = false;
     
     [Header("스프라이트 애니메이션")]
     public Sprite[] walkSprites;
@@ -112,12 +113,26 @@ public class PlayerController : MonoBehaviour
     //콜라이더 충돌 감지 후 점프
     void OnCollisionStay2D(Collision2D collision)
     {
-        isGrounded = true;
+        isGrounded = false;
+        isTouchingWall = false;
+
+        foreach (ContactPoint2D contact in collision.contacts)
+        {
+            if (contact.normal.y > 0.5f)
+            {
+                isGrounded = true;
+            }
+            else if (Mathf.Abs(contact.normal.x) > 0.5f)
+            {
+                isTouchingWall = true;
+            }
+        }
     }
 
     void OnCollisionExit2D(Collision2D collision)
     {
         isGrounded = false;
+        isTouchingWall = false;
     }
 
 }
