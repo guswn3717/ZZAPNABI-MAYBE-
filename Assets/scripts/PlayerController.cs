@@ -42,15 +42,33 @@ public class PlayerController : MonoBehaviour
         }
         
         // 오른쪽 가속
-        if (Input.GetKey(KeyCode.D) && this.rigid2D.linearVelocity.x < this.maxRunSpeed)
+        if (Input.GetKey(KeyCode.D))
         {
-            this.rigid2D.AddForce(Vector2.right * runForce);
+            if (this.rigid2D.linearVelocityX < 0)
+            {
+                this.rigid2D.linearVelocityX *= stopSpeed;
+            }
+
+            if (this.rigid2D.linearVelocity.x < this.maxRunSpeed)
+            {
+                this.rigid2D.AddForce(Vector2.right * runForce);
+            }
+            
         }
         
         // 왼쪽 가속
-        if (Input.GetKey(KeyCode.A) && this.rigid2D.linearVelocity.x > -this.maxRunSpeed)
+        if (Input.GetKey(KeyCode.A))
         {
-            this.rigid2D.AddForce(Vector2.left * runForce);
+            if (this.rigid2D.linearVelocityX > 0)
+            {
+                this.rigid2D.linearVelocityX *= stopSpeed;
+            }
+
+            if (this.rigid2D.linearVelocity.x > -this.maxRunSpeed)
+            {
+                this.rigid2D.AddForce(Vector2.left * runForce);
+            }
+            
         }
         
         // 마찰력이 없어져서 직접 속도를 줄여줘야함
