@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float jumpForce;
     [SerializeField] float runForce;
     [SerializeField] float maxRunSpeed;
+    [SerializeField] float stopSpeed;
     
     [Header("스프라이트 애니메이션")]
     public Sprite[] walkSprites;
@@ -50,6 +51,12 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.A) && this.rigid2D.linearVelocity.x > -this.maxRunSpeed)
         {
             this.rigid2D.AddForce(Vector2.left * runForce);
+        }
+        
+        // 마찰력이 없어져서 직접 속도를 줄여줘야함
+        if (!Input.GetKey(KeyCode.A) && !Input.GetKey(KeyCode.D))
+        {
+            this.rigid2D.linearVelocityX *= stopSpeed;
         }
         
         // 애니메이션
